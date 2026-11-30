@@ -26,15 +26,10 @@ module EkylibreBaqio
       end
 
       # Deferred classic script loaded after the application ones (Propshaft serves app/assets/javascripts)
-      Ekylibre::Plugin.javascripts << 'baqio.js' unless Ekylibre::Plugin.javascripts.include?('baqio.js')
+      Ekylibre::Extension.insert_js_file('baqio.js')
 
-      # Theme addon: tmp/plugins/theme-addons/themes/tekyla/plugins.scss is imported by the
-      # tekyla theme (Dart Sass), the engine stylesheets being in its load paths
-      file = Rails.root.join('tmp', 'plugins', 'theme-addons', 'themes', 'tekyla', 'plugins.scss')
-      import = '@import "baqio/tekyla/main";'
-      if file.exist? && !file.read.include?(import)
-        File.open(file, 'a') { |f| f.puts(import) }
-      end
+      # Theme addon (tekyla theme, Dart Sass; the engine stylesheets are in its load paths)
+      Ekylibre::Extension.insert_css_file('baqio/tekyla/main', themes: 'tekyla')
     end
   end
 end
