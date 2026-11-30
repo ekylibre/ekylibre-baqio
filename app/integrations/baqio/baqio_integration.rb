@@ -1,4 +1,3 @@
-require 'rest-client'
 
 module Baqio
   class ServiceError < StandardError; end

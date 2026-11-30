@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
   spec.email = ['dev@ekylibre.com']
 
   spec.summary = 'Baqio plugin for Ekylibre'
-  spec.required_ruby_version = '>= 2.6.0'
+  spec.required_ruby_version = '>= 3.2'
   spec.homepage = 'https://www.ekylibre.com'
   spec.license = 'AGPL-3.0-only'
 
