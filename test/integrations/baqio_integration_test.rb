@@ -3,6 +3,7 @@ require_relative '../test_helper'
 
 class BaqioIntegrationTest < ::Ekylibre::Testing::ApplicationTestCase::WithFixtures
   setup do
+    skip 'Calls the real Baqio API: needs API_KEY, API_PASSWORD, API_SECRET and API_URL' unless BAQIO_LIVE_TESTS
     VCR.use_cassette('auth') do
       Integration.create(nature: 'baqio',
 parameters: { api_key: ENV['API_KEY'], api_password: ENV['API_PASSWORD'], api_secret: ENV['API_SECRET'], url: ENV['API_URL'] })
